@@ -22,15 +22,14 @@ https://okusuri-note.vercel.app/
 
 | 分類 | 使用技術 |
 | --- | --- |
-| フロントエンド | Next.js 16.4.6、React、TypeScript |
-| UI・スタイリング | Tailwind CSS、shadcn/ui |
-| バックエンド | Next.js、Supabase RPC |
+| フロントエンド | Next.js 16.4.6 |
+| バックエンド | Next.js 16.4.6 |
 | データベース | Supabase（PostgreSQL） |
-| ユーザー認証 | Supabase Auth |
 | デプロイ | Vercel |
 | バージョン管理 | Git、GitHub |
 | 開発環境 | Visual Studio Code、Node.js、npm |
 | テスト・デバッグ | ブラウザでの動作確認、TypeScript型チェック、SQL |
+| CI/CD| GitHub Actions（ESLint）| 
 
 ## 設計ドキュメント
 
