@@ -28,7 +28,7 @@ https://okusuri-note.vercel.app/
 | デプロイ | Vercel |
 | バージョン管理 | Git、GitHub |
 | 開発環境 | Visual Studio Code、Node.js、npm |
-| テスト・デバッグ | ブラウザでの動作確認、TypeScript型チェック、SQL |
+| テスト・デバッグ | DevTools（Chrome）|
 | CI/CD| GitHub Actions（ESLint）| 
 
 ## 設計ドキュメント
