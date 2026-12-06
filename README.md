@@ -29,7 +29,7 @@ https://okusuri-note.vercel.app/
 | バージョン管理 | Git、GitHub |
 | 開発環境 | Visual Studio Code、Node.js、npm |
 | テスト・デバッグ | DevTools（Chrome）|
-| CI/CD| GitHub Actions（ESLint）| 
+| CI（継続的インテグレーション） | GitHub Actions（TypeScript型チェック、本番ビルドチェック） |
 
 ## 設計ドキュメント
 
@@ -44,6 +44,7 @@ https://okusuri-note.vercel.app/
 ### ユーザー管理
 - ユーザー登録
 - ログイン・ログアウト
+- パスワード再設定
 - ユーザーごとのデータ管理
 
 ### お薬管理
@@ -126,6 +127,17 @@ SupabaseのRow Level Security（RLS）とRPC内の所有者チェックを利用
 - ローカル環境での動作確認
 - Vercel公開環境での動作確認
 
+## GitHub Actionsによる自動チェック
+
+[![CI](https://github.com/yukihana247/okusuri-note/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yukihana247/okusuri-note/actions/workflows/ci.yml)
+
+GitHub Actionsを導入し、コードの品質チェックを自動化しています。
+mainブランチへのマージ後も、正常にチェックが完了することを確認しました。
+
+[GitHub Actionsの実行結果はこちら](https://github.com/yukihana247/okusuri-note/actions)
+
+なお、本番環境へのデプロイにはVercelを使用しています。
+
 ## アプリの改善案
 
 [アプリの改善案_Googleスプレッドシート](https://docs.google.com/spreadsheets/d/1fg221tKfXcuKwB6JxytAMoFrm1FyZSEn4n0XYPyjATE/edit?usp=sharing)
@@ -159,11 +171,16 @@ SupabaseのRow Level Security（RLS）とRPC内の所有者チェックを利用
 - GitHub Copilot Chat
   - ローカル環境でのコード確認
   - コード修正・エラー解決の相談
+  - リファクタリングの支援
+  - GitHub Actionsの設定・修正支援
+  - 型チェック・ビルド結果の確認
 
 ### コーディング・リファクタリングの方針
 
 - 共通のUIコンポーネントはcomponentsフォルダに分離する。
 - 共通処理や集計ロジックはlibフォルダに分離する。
-- 変数名や関数名にはキャメルケースを使用する。
+- 変数名や関数名にはlowerCamelCaseを使用する。
+- 変数名は省略しすぎず、役割が分かる名前にする。
 - TypeScriptによる型チェックを行い、保守性を意識する。
 - 環境変数はソースコードに直接記述せず、Gitの管理対象から除外する。
+- GitHub Actionsを活用し、型チェックとビルドチェックを自動化する。
